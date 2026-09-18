@@ -1,0 +1,135 @@
+# SubTrack
+
+A small Android subscription tracker with GitHub Primer styling. Works offline: no account, server, cloud sync, or remote images. Subscriptions and preferences live in a local Drift/SQLite database.
+
+## Run
+
+The project is pinned to **Flutter 3.44.6 stable / Dart 3.12.2** using FVM. Install the Android SDK and use JDK 17 or newer. An Android device or emulator is required; web/iOS targets are not configured.
+
+```sh
+fvm use 3.44.6
+fvm flutter pub get
+fvm flutter run
+```
+
+Without FVM, use a compatible stable Flutter SDK and omit `fvm` from the commands. Generated Drift code is included. After changing the tables:
+
+```sh
+fvm dart run build_runner build
+```
+
+To try the five example subscriptions, use an empty database and opt in explicitly:
+
+```sh
+fvm flutter run --dart-define=SUBTRACK_DEMO=true
+```
+
+The Home screen labels this as a demo build. Seeding is disabled in profile/release builds even if the flag is supplied. Demo entries remain ordinary local data after creation.
+
+## Build and verify
+
+```sh
+fvm flutter analyze
+fvm flutter test
+fvm flutter build apk --release
+fvm flutter build appbundle --release
+```
+
+The installable APK is `build/app/outputs/flutter-apk/app-release.apk`. The Google Play bundle is `build/app/outputs/bundle/release/app-release.aab`.
+
+Release builds use the local upload key in `android/upload-keystore.jks`; its password is read from `android/upload-keystore.password`. Both files are excluded from Git. Back up both securely before publishing—the repository alone cannot reproduce a signed update without them.
+
+Tests cover monthly/yearly/custom renewals, month-end anchors, leap years, money validation, actual monthly totals, SQLite CRUD and persistence, transactional rollback, pause/cancel behavior, reminder timing and daylight saving, UI CRUD, search, calendar selection, saved themes, and small-phone/tablet layouts with large text.
+
+Verified with 28 passing tests, a clean analyzer, signed AAB/APK builds, and a cold-start smoke test of the signed APK. Android 15 emulator checks covered startup, notification permission denial/grant, the native alarm queue, cancellation of all reminders, theme persistence across process restart, and a fresh release install without sample data.
+
+Screenshots: [phone / light](docs/screenshots/phone-home-light.png), [phone / dark](docs/screenshots/phone-home-dark.png), [calendar](docs/screenshots/phone-calendar-dark.png), [subscriptions](docs/screenshots/phone-subscriptions-dark.png), [settings](docs/screenshots/phone-settings-dark.png), [tablet](docs/screenshots/tablet-home.png), [empty release](docs/screenshots/phone-empty-release.png).
+
+## Project structure
+
+```text
+lib/
+  main.dart
+  app/
+    app.dart                     # Lifecycle, reminders, saved theme
+    router.dart                  # Home / Calendar / Subscriptions + detail routes
+    theme/
+      app_colors.dart
+      app_theme.dart
+      app_typography.dart
+  core/
+    database/
+      app_database.dart
+      app_database.g.dart        # Generated Drift models and queries
+      database_provider.dart
+      date_converter.dart
+      tables/
+        subscriptions.dart
+        preferences.dart
+    notifications/
+      notification_service.dart
+    utils/
+      money.dart
+      renewal_dates.dart
+    widgets/
+      primer_widgets.dart
+      subscription_widgets.dart
+  features/
+    home/{presentation,providers}/
+    calendar/{presentation,providers}/
+    settings/{presentation,providers}/
+    subscriptions/
+      data/                      # Repository and opt-in demo seed
+      domain/                    # Enums, input values, payment calculations
+      presentation/              # List, shared Add/Edit form, detail, actions
+      providers/
+test/
+  renewal_and_money_test.dart
+  subscription_repository_test.dart
+  notification_test.dart
+  app_test.dart
+android/
+```
+
+## Dependencies
+
+| Package | Purpose |
+| --- | --- |
+| `flutter_riverpod` | Providers and reactive application state |
+| `go_router` | Navigation with exactly three main destinations |
+| `drift`, `drift_flutter` | Typed local SQLite database |
+| `table_calendar` | Monthly renewal calendar |
+| `intl` | Currency and date formatting |
+| `flutter_local_notifications` | Android renewal reminders |
+| `timezone`, `flutter_timezone` | Device timezone and DST-aware scheduling |
+| `url_launcher` | Open an optional service website in the browser |
+| `drift_dev`, `build_runner` | Development-only database code generation |
+
+Exact resolved versions are in `pubspec.lock`. Riverpod does not use code generation.
+
+## Renewal and cost behavior
+
+- Prices are stored as integer minor units plus currency codes. THB is the default; USD, EUR, GBP, JPY, SGD, AUD, and CAD are also supported. Totals for different currencies remain separate; there is no exchange-rate API.
+- Home shows actual renewal amounts due in the selected calendar month. Use the arrows to view another month. Yearly/custom subscriptions appear only when due, rather than being spread across all months.
+- Renewals use calendar arithmetic and retain their original day: January 31 → February 28/29 → March 31. Date-only storage keeps payment dates stable when the device timezone changes.
+- A payment remains due throughout its date. Past dates advance on app startup, resume, and midnight while open. Catch-up is transactional and idempotent.
+- History records scheduled renewal dates, not verified payments. Earlier amounts and currencies are retained after edits. Deleting a subscription also deletes its history.
+- Pausing/cancelling excludes future costs and reminders. Resuming skips paused periods. Turning auto renew off leaves one final payment, then marks the tracker entry cancelled.
+- Cancelling in SubTrack does not cancel billing with the service provider.
+- All data is device-local. Android backup and device transfer are disabled; uninstalling or clearing app storage removes the data.
+
+## Android notifications
+
+Reminders are off initially. Enable them in Settings to request Android 13+ notification permission. Denial leaves the toggle off and offers a link to Android notification settings.
+
+Reminders are scheduled for approximately **9 AM local time**, 1, 3, or 7 calendar days before a payment. Inexact scheduling avoids an unnecessary exact-alarm permission. Editing, pausing, cancelling, deleting, or changing reminder settings replaces the scheduled queue. Tapping a reminder opens that subscription.
+
+The app queues the next 12 renewals per active service, retaining the earliest 400 reminders to stay below common Android alarm limits. Opening/resuming the app refreshes this queue and the device timezone. If a reminder time has already passed, it is skipped. Android power management may delay delivery; reopen the app after changing timezone or force-stopping it.
+
+Configuration includes `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`, the plugin's scheduling/boot receivers, Java 17 desugaring, a monochrome notification icon, and a resource-retention rule for release builds. No internet permission is declared in the release manifest. The debug/profile manifests retain Flutter's development connection permission.
+
+Reference: [flutter_local_notifications Android setup](https://pub.dev/packages/flutter_local_notifications#-android-setup).
+
+## Google Play handoff
+
+The app includes an in-app privacy policy. [PRIVACY.md](PRIVACY.md) contains the same source text, and [store/privacy-policy.html](store/privacy-policy.html) is a standalone page ready to host at a public HTTPS URL. Complete the remaining account-owned steps in [store/PLAY_CONSOLE_CHECKLIST.md](store/PLAY_CONSOLE_CHECKLIST.md).
