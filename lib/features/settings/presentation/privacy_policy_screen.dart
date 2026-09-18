@@ -9,7 +9,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
   static const sections = <(String, String)>[
     (
       'Data collection',
-      'SubTrack does not collect, transmit, sell, or share personal data. It has no account, backend, analytics, advertising SDK, or internet permission.',
+      'KeepSub does not collect, transmit, sell, or share personal data. It has no account, backend, analytics, advertising SDK, or internet permission.',
     ),
     (
       'Data stored on your device',
@@ -17,7 +17,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
     ),
     (
       'Notifications',
-      'If you enable reminders, SubTrack asks Android for notification permission and schedules renewal reminders locally. Notification settings and schedules stay on your device.',
+      'If you enable reminders, KeepSub asks Android for notification permission and schedules renewal reminders locally. Notification settings and schedules stay on your device.',
     ),
     (
       'External websites',
@@ -25,7 +25,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
     ),
     (
       'Your choices',
-      'You can edit or delete subscriptions at any time. Uninstalling SubTrack or clearing its app storage removes all locally stored SubTrack data.',
+      'You can edit or delete subscriptions at any time. Uninstalling KeepSub or clearing its app storage removes all locally stored KeepSub data.',
     ),
     (
       'Contact',
@@ -48,7 +48,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
         padding: const EdgeInsets.all(20),
         children: [
           Text(
-            'SubTrack Privacy Policy',
+            'KeepSub Privacy Policy',
             style: Theme.of(context).textTheme.headlineMedium,
           ),
           const SizedBox(height: 8),

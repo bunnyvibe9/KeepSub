@@ -2,7 +2,7 @@
 
 - [ ] Confirm the permanent package name: `app.subtrack.subtrack`
 - [ ] Back up `android/upload-keystore.jks` and `android/upload-keystore.password` securely
-- [ ] Create the app in Play Console and enable Play App Signing
+- [ ] Create the app as `KeepSub` in Play Console and enable Play App Signing
 - [ ] Host `store/privacy-policy.html` at a public HTTPS URL
 - [ ] Replace the GitHub noreply address in the privacy policy with a monitored support email
 - [ ] Add the privacy-policy URL to Play Console

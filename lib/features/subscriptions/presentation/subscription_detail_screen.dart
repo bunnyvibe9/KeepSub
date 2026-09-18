@@ -185,7 +185,7 @@ class _SubscriptionDetailScreenState
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                'Scheduled renewals recorded by SubTrack. Payment is not verified.',
+                'Scheduled renewals recorded by KeepSub. Payment is not verified.',
                 style: TextStyle(
                   color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),

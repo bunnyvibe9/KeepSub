@@ -29,7 +29,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         ref.watch(settingsProvider).asData?.value.defaultCurrency ?? 'THB';
     return Scaffold(
       appBar: AppBar(
-        title: const Text('SubTrack'),
+        title: const Text('KeepSub'),
         actions: [
           IconButton(
             tooltip: 'Settings',

@@ -162,7 +162,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   contentPadding: EdgeInsets.zero,
                   minTileHeight: 48,
                   title: const Text('Privacy policy'),
-                  subtitle: const Text('How SubTrack handles your data'),
+                  subtitle: const Text('How KeepSub handles your data'),
                   trailing: const Icon(Icons.chevron_right),
                   onTap: () => context.push('/privacy'),
                 ),

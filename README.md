@@ -1,4 +1,4 @@
-# SubTrack
+# KeepSub
 
 A small Android subscription tracker with GitHub Primer styling. Works offline: no account, server, cloud sync, or remote images. Subscriptions and preferences live in a local Drift/SQLite database.
 
@@ -115,7 +115,7 @@ Exact resolved versions are in `pubspec.lock`. Riverpod does not use code genera
 - A payment remains due throughout its date. Past dates advance on app startup, resume, and midnight while open. Catch-up is transactional and idempotent.
 - History records scheduled renewal dates, not verified payments. Earlier amounts and currencies are retained after edits. Deleting a subscription also deletes its history.
 - Pausing/cancelling excludes future costs and reminders. Resuming skips paused periods. Turning auto renew off leaves one final payment, then marks the tracker entry cancelled.
-- Cancelling in SubTrack does not cancel billing with the service provider.
+- Cancelling in KeepSub does not cancel billing with the service provider.
 - All data is device-local. Android backup and device transfer are disabled; uninstalling or clearing app storage removes the data.
 
 ## Android notifications

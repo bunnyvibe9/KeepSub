@@ -43,7 +43,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [databaseProvider.overrideWithValue(database)],
-        child: const SubTrackApp(),
+        child: const KeepSubApp(),
       ),
     );
     await settle(tester);
@@ -214,7 +214,7 @@ void main() {
     await tester.drag(find.byType(ListView), const Offset(0, -100));
     await tester.pumpAndSettle();
     await press(tester, find.text('Privacy policy'));
-    expect(find.text('SubTrack Privacy Policy'), findsOneWidget);
+    expect(find.text('KeepSub Privacy Policy'), findsOneWidget);
     expect(
       find.textContaining('does not collect, transmit, sell, or share'),
       findsOneWidget,

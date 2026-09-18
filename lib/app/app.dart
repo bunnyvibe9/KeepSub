@@ -7,13 +7,13 @@ import '../features/subscriptions/providers/subscription_providers.dart';
 import 'router.dart';
 import 'theme/app_theme.dart';
 
-class SubTrackApp extends ConsumerStatefulWidget {
-  const SubTrackApp({super.key});
+class KeepSubApp extends ConsumerStatefulWidget {
+  const KeepSubApp({super.key});
   @override
-  ConsumerState<SubTrackApp> createState() => _SubTrackAppState();
+  ConsumerState<KeepSubApp> createState() => _KeepSubAppState();
 }
 
-class _SubTrackAppState extends ConsumerState<SubTrackApp>
+class _KeepSubAppState extends ConsumerState<KeepSubApp>
     with WidgetsBindingObserver {
   final _messenger = GlobalKey<ScaffoldMessengerState>();
   Timer? _midnight;
@@ -84,7 +84,7 @@ class _SubTrackAppState extends ConsumerState<SubTrackApp>
       if (value.hasValue) _syncReminders();
     });
     return MaterialApp.router(
-      title: 'SubTrack',
+      title: 'KeepSub',
       debugShowCheckedModeBanner: false,
       scaffoldMessengerKey: _messenger,
       theme: AppTheme.build(Brightness.light),

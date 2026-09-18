@@ -181,7 +181,7 @@ class NotificationService {
       }
       return null;
     } catch (_) {
-      return 'Your data is saved, but reminders could not be updated. Reopen SubTrack to retry.';
+      return 'Your data is saved, but reminders could not be updated. Reopen KeepSub to retry.';
     }
   }
 }

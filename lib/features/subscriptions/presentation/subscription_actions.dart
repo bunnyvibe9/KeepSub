@@ -47,7 +47,7 @@ class _SubscriptionActionsState extends ConsumerState<SubscriptionActions> {
     if (success) {
       showMessage(
         context,
-        delete ? 'Subscription deleted.' : 'Marked as cancelled in SubTrack.',
+        delete ? 'Subscription deleted.' : 'Marked as cancelled in KeepSub.',
       );
       context.go(
         delete ? '/subscriptions' : '/subscriptions/${widget.subscription.id}',
