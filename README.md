@@ -1,6 +1,18 @@
+<p align="center"><img src="store/keepsub-app-icon-512.png" width="112" height="112" alt="KeepSub icon"></p>
+
 # KeepSub
 
 A small Android subscription tracker with GitHub Primer styling. Works offline: no account, server, cloud sync, or remote images. Subscriptions and preferences live in a local Drift/SQLite database.
+
+**[Download KeepSub for Android](https://github.com/bunnyvibe9/KeepSub/releases/tag/v0.1.0-beta.1)** · [Privacy policy](PRIVACY.md) · [Report an issue](https://github.com/bunnyvibe9/KeepSub/issues)
+
+## Download
+
+Download `KeepSub-0.1.0-android.apk` and its `.sha256` file from the [first public beta release](https://github.com/bunnyvibe9/KeepSub/releases/tag/v0.1.0-beta.1). Open the APK on an Android 7.0+ phone and allow installation from the app you used to download it if Android asks. To verify the file on a computer, place both downloads in the same folder and run `shasum -a 256 -c KeepSub-0.1.0-android.sha256`.
+
+This is an early release. The signed APK was tested on an Android 15 emulator; a physical-device acceptance pass is still pending. Your entries stay on your device, with no cloud sync or backup/export. Uninstalling the app or clearing its storage permanently removes them. Keep another record of subscriptions you cannot afford to lose.
+
+![KeepSub home screen on Android](docs/screenshots/keepsub-home.png)
 
 ## Run
 
@@ -42,8 +54,6 @@ Release builds use the local upload key in `android/upload-keystore.jks`; its pa
 Tests cover monthly/yearly/custom renewals, month-end anchors, leap years, money validation, actual monthly totals, SQLite CRUD and persistence, transactional rollback, pause/cancel behavior, reminder timing and daylight saving, UI CRUD, search, calendar selection, saved themes, and small-phone/tablet layouts with large text.
 
 Verified with 28 passing tests, a clean analyzer, signed AAB/APK builds, and a cold-start smoke test of the signed APK. Android 15 emulator checks covered startup, notification permission denial/grant, the native alarm queue, cancellation of all reminders, theme persistence across process restart, and a fresh release install without sample data.
-
-Screenshots: [phone / light](docs/screenshots/phone-home-light.png), [phone / dark](docs/screenshots/phone-home-dark.png), [calendar](docs/screenshots/phone-calendar-dark.png), [subscriptions](docs/screenshots/phone-subscriptions-dark.png), [settings](docs/screenshots/phone-settings-dark.png), [tablet](docs/screenshots/tablet-home.png), [empty release](docs/screenshots/phone-empty-release.png).
 
 ## Project structure
 
@@ -133,3 +143,8 @@ Reference: [flutter_local_notifications Android setup](https://pub.dev/packages/
 ## Google Play handoff
 
 The app includes an in-app privacy policy. [PRIVACY.md](PRIVACY.md) contains the same source text, and [store/privacy-policy.html](store/privacy-policy.html) is a standalone page ready to host at a public HTTPS URL. Complete the remaining account-owned steps in [store/PLAY_CONSOLE_CHECKLIST.md](store/PLAY_CONSOLE_CHECKLIST.md).
+
+
+## Feedback and licensing
+
+Report bugs through [GitHub Issues](https://github.com/bunnyvibe9/KeepSub/issues). Do not include subscription names, notes, or other personal data in a public issue. No source-code license has been selected yet; public access to this repository does not grant permission to reuse or redistribute its source code.

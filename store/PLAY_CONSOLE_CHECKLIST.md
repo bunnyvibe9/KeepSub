@@ -4,7 +4,7 @@
 - [ ] Back up `android/upload-keystore.jks` and `android/upload-keystore.password` securely
 - [ ] Create the app as `KeepSub` in Play Console and enable Play App Signing
 - [ ] Host `store/privacy-policy.html` at a public HTTPS URL
-- [ ] Replace the GitHub noreply address in the privacy policy with a monitored support email
+- [ ] Add a monitored support email to the privacy policy and Play Console before Play Store submission
 - [ ] Add the privacy-policy URL to Play Console
 - [ ] Complete Data safety: no data collected or shared
 - [ ] Declare that the app contains no ads

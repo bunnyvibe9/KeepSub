@@ -29,7 +29,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
     ),
     (
       'Contact',
-      'Questions about this policy can be sent to 70090705+zx4545zx@users.noreply.github.com.',
+      'Questions about this policy can be raised through github.com/bunnyvibe9/KeepSub/issues. Do not include personal subscription data in a public issue.',
     ),
   ];
 

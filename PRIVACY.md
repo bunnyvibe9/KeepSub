@@ -26,4 +26,4 @@ You can edit or delete subscriptions at any time. Uninstalling KeepSub or cleari
 
 ## Contact
 
-Questions about this policy can be sent to `70090705+zx4545zx@users.noreply.github.com`.
+Questions about this policy can be raised through [KeepSub GitHub Issues](https://github.com/bunnyvibe9/KeepSub/issues). Do not include personal subscription data in a public issue.
