@@ -4,7 +4,7 @@
 
 A small subscription tracker for Android and Chrome with Catalog Admin styling (Rain and Nord themes). No account, backend, or cloud sync. Subscriptions and preferences stay in a local SQLite database.
 
-**Source version: `v0.1.0-beta.2`** · [Releases](https://github.com/bunnyvibe9/KeepSub/releases) · [Android beta APK](https://github.com/bunnyvibe9/KeepSub/releases/tag/v0.1.0-beta.1) · [Privacy policy](PRIVACY.md) · [Report an issue](https://github.com/bunnyvibe9/KeepSub/issues)
+**Source version: `v0.1.0-beta.3`** · [Releases](https://github.com/bunnyvibe9/KeepSub/releases) · [Android beta APK](https://github.com/bunnyvibe9/KeepSub/releases/tag/v0.1.0-beta.1) · [Privacy policy](PRIVACY.md) · [Report an issue](https://github.com/bunnyvibe9/KeepSub/issues)
 
 ## Download
 
@@ -12,7 +12,13 @@ Download `KeepSub-0.1.0-android.apk` and its `.sha256` file from the [first publ
 
 This is an early release. The signed APK was tested on an Android 15 emulator; a physical-device acceptance pass is still pending. The beta release has no cloud sync or backup/export. Uninstalling that version or clearing its storage permanently removes its entries. Keep another record of subscriptions you cannot afford to lose.
 
-![KeepSub home screen on Android](docs/screenshots/keepsub-home.png)
+![KeepSub beta home screen on Android — before the Catalog redesign](docs/screenshots/keepsub-home.png)
+
+## Design system
+
+All screens use the Catalog Admin palette and component styling, adapted for Flutter. Settings offers Rain Light, Rain Dark, Nord Light, Nord Dark, and System (Rain following device brightness). Existing light/dark preferences remain compatible. Phones retain bottom navigation; windows at least 1000 logical pixels wide use a sidebar.
+
+See [design-system notes](docs/design-system.md) for token mapping and mobile/accessibility adaptations. The screenshot above is from the original beta, not the current redesign.
 
 ## Run
 

@@ -25,10 +25,10 @@ class PrimerCard extends StatelessWidget {
   final EdgeInsetsGeometry padding;
   @override
   Widget build(BuildContext context) => Material(
-    color: Theme.of(context).colorScheme.surfaceContainerLow,
+    color: Theme.of(context).colorScheme.surface,
     shape: RoundedRectangleBorder(
       side: BorderSide(color: Theme.of(context).colorScheme.outline),
-      borderRadius: BorderRadius.circular(6),
+      borderRadius: BorderRadius.circular(10),
     ),
     clipBehavior: Clip.antiAlias,
     child: Padding(padding: padding, child: child),
@@ -133,6 +133,8 @@ class PrimerDropdown<T> extends StatelessWidget {
   Widget build(BuildContext context) => DropdownButtonFormField<T>(
     key: ValueKey('$label:$value'),
     initialValue: value,
+    dropdownColor: Theme.of(context).colorScheme.surface,
+    borderRadius: BorderRadius.circular(8),
     isExpanded: true,
     decoration: InputDecoration(labelText: label),
     items: items,
@@ -185,14 +187,34 @@ class EmptyState extends StatelessWidget {
 }
 
 class SectionHeader extends StatelessWidget {
-  const SectionHeader({super.key, required this.title, this.action});
+  const SectionHeader({
+    super.key,
+    required this.title,
+    this.subtitle,
+    this.action,
+  });
   final String title;
+  final String? subtitle;
   final Widget? action;
   @override
   Widget build(BuildContext context) => Row(
     children: [
       Expanded(
-        child: Text(title, style: Theme.of(context).textTheme.titleMedium),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(title, style: Theme.of(context).textTheme.titleMedium),
+            if (subtitle != null) ...[
+              const SizedBox(height: 4),
+              Text(
+                subtitle!,
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                ),
+              ),
+            ],
+          ],
+        ),
       ),
       ?action,
     ],

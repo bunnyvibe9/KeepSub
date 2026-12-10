@@ -76,33 +76,103 @@ class _NavigationShell extends StatelessWidget {
   final StatefulNavigationShell shell;
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    body: shell,
-    bottomNavigationBar: DecoratedBox(
-      decoration: BoxDecoration(
-        border: Border(
-          top: BorderSide(color: Theme.of(context).colorScheme.outline),
-        ),
-      ),
-      child: BottomNavigationBar(
-        currentIndex: shell.currentIndex,
-        onTap: (index) => shell.goBranch(index),
-        items: const [
-          BottomNavigationBarItem(
-            icon: Icon(Icons.home_outlined),
-            activeIcon: Icon(Icons.home),
-            label: 'Home',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.calendar_month_outlined),
-            label: 'Calendar',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.view_list_outlined),
-            label: 'Subscriptions',
-          ),
-        ],
-      ),
-    ),
-  );
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final wide = MediaQuery.sizeOf(context).width >= 1000;
+    return Scaffold(
+      body: wide
+          ? Row(
+              children: [
+                NavigationRail(
+                  extended: true,
+                  minExtendedWidth:
+                      220 *
+                      (MediaQuery.textScalerOf(context).scale(14) / 14).clamp(
+                        1,
+                        1.6,
+                      ),
+                  selectedIndex: shell.currentIndex,
+                  onDestinationSelected: shell.goBranch,
+                  leading: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 20),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(8),
+                          decoration: BoxDecoration(
+                            color: colors.primary,
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: Icon(
+                            Icons.layers_outlined,
+                            color: colors.onPrimary,
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Text(
+                          'KeepSub',
+                          style: Theme.of(context).textTheme.titleMedium,
+                        ),
+                      ],
+                    ),
+                  ),
+                  trailing: Padding(
+                    padding: const EdgeInsets.only(top: 24),
+                    child: TextButton.icon(
+                      onPressed: () => context.push('/settings'),
+                      icon: const Icon(Icons.settings_outlined),
+                      label: const Text('Settings'),
+                    ),
+                  ),
+                  destinations: const [
+                    NavigationRailDestination(
+                      icon: Icon(Icons.home_outlined),
+                      label: Text('Home'),
+                    ),
+                    NavigationRailDestination(
+                      icon: Icon(Icons.calendar_month_outlined),
+                      label: Text('Calendar'),
+                    ),
+                    NavigationRailDestination(
+                      icon: Icon(Icons.view_list_outlined),
+                      label: Text('Subscriptions'),
+                    ),
+                  ],
+                ),
+                VerticalDivider(width: 1, color: colors.outlineVariant),
+                Expanded(child: shell),
+              ],
+            )
+          : shell,
+      bottomNavigationBar: wide
+          ? null
+          : DecoratedBox(
+              decoration: BoxDecoration(
+                border: Border(
+                  top: BorderSide(color: Theme.of(context).colorScheme.outline),
+                ),
+              ),
+              child: BottomNavigationBar(
+                currentIndex: shell.currentIndex,
+                onTap: (index) => shell.goBranch(index),
+                items: const [
+                  BottomNavigationBarItem(
+                    icon: Icon(Icons.home_outlined),
+                    activeIcon: Icon(Icons.home),
+                    label: 'Home',
+                  ),
+                  BottomNavigationBarItem(
+                    icon: Icon(Icons.calendar_month_outlined),
+                    label: 'Calendar',
+                  ),
+                  BottomNavigationBarItem(
+                    icon: Icon(Icons.view_list_outlined),
+                    label: 'Subscriptions',
+                  ),
+                ],
+              ),
+            ),
+    );
+  }
 }

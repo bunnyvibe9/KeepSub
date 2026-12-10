@@ -43,6 +43,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         child: ListView(
           padding: const EdgeInsets.all(20),
           children: [
+            const SectionHeader(
+              title: 'Overview',
+              subtitle: 'Your recurring spending, at a glance.',
+            ),
+            const SizedBox(height: 20),
             if (demoEnabled) ...[
               Text(
                 'Demo build · sample subscriptions',
@@ -61,7 +66,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                           thisMonth
                               ? 'This month'
                               : DateFormat.yMMMM().format(month),
-                          style: Theme.of(context).textTheme.titleSmall,
+                          style: Theme.of(context).textTheme.labelMedium
+                              ?.copyWith(
+                                color: Theme.of(
+                                  context,
+                                ).colorScheme.onSurfaceVariant,
+                                fontWeight: FontWeight.w700,
+                                letterSpacing: 1,
+                              ),
                         ),
                       ),
                       IconButton(

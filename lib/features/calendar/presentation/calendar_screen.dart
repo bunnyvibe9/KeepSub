@@ -36,6 +36,11 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
         child: ListView(
           padding: const EdgeInsets.all(20),
           children: [
+            const SectionHeader(
+              title: 'Payment schedule',
+              subtitle: 'Plan ahead with all your renewal dates in one place.',
+            ),
+            const SizedBox(height: 20),
             PrimerCard(
               padding: const EdgeInsets.all(8),
               child: TableCalendar<PaymentOccurrence>(
@@ -78,11 +83,12 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
                   defaultTextStyle: TextStyle(color: colors.onSurface),
                   weekendTextStyle: TextStyle(color: colors.onSurface),
                   todayDecoration: BoxDecoration(
+                    color: colors.primaryContainer,
                     border: Border.all(color: colors.secondary),
                     borderRadius: BorderRadius.circular(6),
                   ),
                   todayTextStyle: TextStyle(
-                    color: colors.secondary,
+                    color: colors.onPrimaryContainer,
                     fontWeight: FontWeight.w600,
                   ),
                   selectedDecoration: BoxDecoration(
@@ -94,7 +100,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
                     fontWeight: FontWeight.w600,
                   ),
                   markerDecoration: BoxDecoration(
-                    color: colors.onSurfaceVariant,
+                    color: colors.primary,
                     shape: BoxShape.circle,
                   ),
                   markersMaxCount: 3,

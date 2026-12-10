@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:subtrack/app/app.dart';
+import 'package:subtrack/app/router.dart';
 import 'package:subtrack/core/database/app_database.dart';
 import 'package:subtrack/core/database/database_provider.dart';
 import 'package:subtrack/features/settings/providers/settings_provider.dart';
@@ -173,6 +174,11 @@ void main() {
           matching: find.text('Calendar'),
         ),
       );
+      await tester.scrollUntilVisible(
+        find.text('ChatGPT Plus'),
+        150,
+        scrollable: find.byType(Scrollable).first,
+      );
       expect(find.text('ChatGPT Plus'), findsOneWidget);
       expect(find.text('1 subscription'), findsOneWidget);
       final alternate = now.day == 1 ? 2 : 1;
@@ -255,6 +261,62 @@ void main() {
     await closeApp(tester);
   });
 
+  testWidgets('every screen supports all four themes and large text', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    final id = await tester.runAsync(
+      () => SubscriptionRepository(database).save(
+        SubscriptionDraft(
+          name: 'A subscription with a long service name',
+          amountMinor: 19900,
+          currencyCode: 'THB',
+          billingCycle: BillingCycle.monthly,
+          billingInterval: 1,
+          nextPaymentDate: DateTime.now(),
+          category: 'Productivity',
+          note: 'Plan details and account notes.',
+        ),
+      ),
+    );
+    for (final theme in [
+      'rain-light',
+      'rain-dark',
+      'nord-light',
+      'nord-dark',
+    ]) {
+      await tester.runAsync(
+        () => SettingsRepository(database).update(theme: theme),
+      );
+      for (final size in [const Size(320, 640), const Size(1200, 800)]) {
+        tester.view.physicalSize = size;
+        await openApp(tester);
+        final container = ProviderScope.containerOf(
+          tester.element(find.byType(KeepSubApp)),
+        );
+        for (final route in [
+          '/',
+          '/calendar',
+          '/subscriptions',
+          '/subscriptions/$id',
+          '/subscriptions/new',
+          '/subscriptions/$id/edit',
+          '/settings',
+          '/privacy',
+        ]) {
+          container.read(routerProvider).go(route);
+          await settle(tester);
+          expect(tester.takeException(), isNull, reason: '$theme $size $route');
+        }
+        await closeApp(tester);
+      }
+    }
+  });
+
   testWidgets('small phone and tablet layouts tolerate large text', (
     tester,
   ) async {
@@ -270,7 +332,9 @@ void main() {
       await press(
         tester,
         find.descendant(
-          of: find.byType(BottomNavigationBar),
+          of: find.byType(
+            size.width >= 1000 ? NavigationRail : BottomNavigationBar,
+          ),
           matching: find.text('Calendar'),
         ),
       );
@@ -278,7 +342,9 @@ void main() {
       await press(
         tester,
         find.descendant(
-          of: find.byType(BottomNavigationBar),
+          of: find.byType(
+            size.width >= 1000 ? NavigationRail : BottomNavigationBar,
+          ),
           matching: find.text('Subscriptions'),
         ),
       );

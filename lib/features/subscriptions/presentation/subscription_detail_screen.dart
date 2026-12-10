@@ -85,33 +85,40 @@ class _SubscriptionDetailScreenState
                   child: ListView(
                     padding: const EdgeInsets.all(20),
                     children: [
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          ServiceIcon(category: sub.category, size: 48),
-                          const SizedBox(width: 14),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  sub.name,
-                                  style: Theme.of(context).textTheme.titleLarge,
-                                ),
-                                const SizedBox(height: 6),
-                                PriceText(
-                                  amountMinor: sub.amountMinor,
-                                  currencyCode: sub.currencyCode,
-                                  suffix: sub.billingCycle.priceSuffix(
-                                    sub.billingInterval,
+                      PrimerCard(
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            ServiceIcon(category: sub.category, size: 48),
+                            const SizedBox(width: 14),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    sub.name,
+                                    style: Theme.of(
+                                      context,
+                                    ).textTheme.titleLarge,
                                   ),
-                                ),
-                                const SizedBox(height: 10),
-                                CategoryBadge(label: sub.status.label),
-                              ],
+                                  const SizedBox(height: 6),
+                                  PriceText(
+                                    amountMinor: sub.amountMinor,
+                                    currencyCode: sub.currencyCode,
+                                    suffix: sub.billingCycle.priceSuffix(
+                                      sub.billingInterval,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 10),
+                                  CategoryBadge(
+                                    label: sub.status.label,
+                                    status: sub.status,
+                                  ),
+                                ],
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                       const SizedBox(height: 24),
                       DefaultTabController(

@@ -60,10 +60,20 @@ class PrivacyPolicyScreen extends StatelessWidget {
           ),
           const SizedBox(height: 24),
           for (final section in sections) ...[
-            Text(section.$1, style: Theme.of(context).textTheme.titleMedium),
-            const SizedBox(height: 8),
-            Text(section.$2),
-            const SizedBox(height: 24),
+            PrimerCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    section.$1,
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                  const SizedBox(height: 8),
+                  Text(section.$2),
+                ],
+              ),
+            ),
+            const SizedBox(height: 12),
           ],
         ],
       ),

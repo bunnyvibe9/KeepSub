@@ -40,6 +40,12 @@ class _SubscriptionsScreenState extends ConsumerState<SubscriptionsScreen> {
               sliver: SliverToBoxAdapter(
                 child: Column(
                   children: [
+                    const SectionHeader(
+                      title: 'Your services',
+                      subtitle:
+                          'Search and manage your recurring subscriptions.',
+                    ),
+                    const SizedBox(height: 20),
                     TextField(
                       controller: _search,
                       onChanged: (_) => setState(() {}),
@@ -74,10 +80,10 @@ class _SubscriptionsScreenState extends ConsumerState<SubscriptionsScreen> {
                                   horizontal: 12,
                                 ),
                                 foregroundColor: _status == status
-                                    ? colors.secondary
+                                    ? colors.onPrimaryContainer
                                     : colors.onSurfaceVariant,
                                 backgroundColor: _status == status
-                                    ? colors.secondary.withValues(alpha: .08)
+                                    ? colors.primaryContainer
                                     : null,
                                 side: BorderSide(
                                   color: _status == status

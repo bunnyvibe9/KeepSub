@@ -154,159 +154,162 @@ class _SubscriptionFormState extends ConsumerState<_SubscriptionForm> {
     maxWidth: 560,
     child: SingleChildScrollView(
       padding: const EdgeInsets.all(20),
-      child: Form(
-        key: _formKey,
-        autovalidateMode: AutovalidateMode.onUserInteraction,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              'Subscription details',
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
-            const SizedBox(height: 6),
-            Text(
-              'Keep the essentials in one place.',
-              style: TextStyle(
-                color: Theme.of(context).colorScheme.onSurfaceVariant,
+      child: PrimerCard(
+        child: Form(
+          key: _formKey,
+          autovalidateMode: AutovalidateMode.onUserInteraction,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                'Subscription details',
+                style: Theme.of(context).textTheme.titleMedium,
               ),
-            ),
-            const SizedBox(height: 24),
-            PrimerTextField(
-              label: 'Name',
-              controller: _name,
-              hint: 'e.g. ChatGPT Plus',
-              maxLength: 200,
-              validator: (value) => value == null || value.trim().isEmpty
-                  ? 'Enter a subscription name.'
-                  : null,
-            ),
-            const SizedBox(height: 20),
-            PrimerTextField(
-              label: 'Price',
-              controller: _price,
-              hint: '0',
-              keyboardType: const TextInputType.numberWithOptions(
-                decimal: true,
+              const SizedBox(height: 6),
+              Text(
+                'Keep the essentials in one place.',
+                style: TextStyle(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                ),
               ),
-              validator: (value) => parseAmount(value ?? '', _currency) == null
-                  ? 'Enter a price of 0 or more${_currency == 'JPY' ? ' without decimals' : ' (up to 2 decimals)'}.'
-                  : null,
-            ),
-            const SizedBox(height: 20),
-            PrimerDropdown<String>(
-              label: 'Currency',
-              value: _currency,
-              items: [
-                for (final currency in currencies)
-                  DropdownMenuItem(value: currency, child: Text(currency)),
-              ],
-              onChanged: (value) => setState(() => _currency = value!),
-            ),
-            const SizedBox(height: 20),
-            PrimerDropdown<BillingCycle>(
-              label: 'Billing cycle',
-              value: _cycle,
-              items: [
-                for (final cycle in BillingCycle.values)
-                  DropdownMenuItem(value: cycle, child: Text(cycle.label)),
-              ],
-              onChanged: (value) => setState(() => _cycle = value!),
-            ),
-            if (_cycle == BillingCycle.custom) ...[
+              const SizedBox(height: 24),
+              PrimerTextField(
+                label: 'Name',
+                controller: _name,
+                hint: 'e.g. ChatGPT Plus',
+                maxLength: 200,
+                validator: (value) => value == null || value.trim().isEmpty
+                    ? 'Enter a subscription name.'
+                    : null,
+              ),
               const SizedBox(height: 20),
               PrimerTextField(
-                label: 'Every X months',
-                controller: _interval,
-                keyboardType: TextInputType.number,
-                inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                validator: (value) {
-                  final interval = int.tryParse(value ?? '');
-                  return interval == null || interval < 1 || interval > 120
-                      ? 'Enter 1 to 120 months.'
-                      : null;
-                },
+                label: 'Price',
+                controller: _price,
+                hint: '0',
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                ),
+                validator: (value) =>
+                    parseAmount(value ?? '', _currency) == null
+                    ? 'Enter a price of 0 or more${_currency == 'JPY' ? ' without decimals' : ' (up to 2 decimals)'}.'
+                    : null,
               ),
-            ],
-            const SizedBox(height: 20),
-            Text(
-              'Next payment date',
-              style: Theme.of(context).textTheme.titleSmall,
-            ),
-            const SizedBox(height: 8),
-            OutlinedButton(
-              onPressed: _pickDate,
-              child: Row(
-                children: [
-                  Expanded(child: Text(DateFormat.yMMMd().format(_date))),
-                  const Icon(Icons.calendar_today_outlined, size: 18),
+              const SizedBox(height: 20),
+              PrimerDropdown<String>(
+                label: 'Currency',
+                value: _currency,
+                items: [
+                  for (final currency in currencies)
+                    DropdownMenuItem(value: currency, child: Text(currency)),
                 ],
+                onChanged: (value) => setState(() => _currency = value!),
               ),
-            ),
-            const SizedBox(height: 20),
-            PrimerDropdown<String>(
-              label: 'Category',
-              value: _category,
-              items: [
-                for (final category in categories)
-                  DropdownMenuItem(value: category, child: Text(category)),
+              const SizedBox(height: 20),
+              PrimerDropdown<BillingCycle>(
+                label: 'Billing cycle',
+                value: _cycle,
+                items: [
+                  for (final cycle in BillingCycle.values)
+                    DropdownMenuItem(value: cycle, child: Text(cycle.label)),
+                ],
+                onChanged: (value) => setState(() => _cycle = value!),
+              ),
+              if (_cycle == BillingCycle.custom) ...[
+                const SizedBox(height: 20),
+                PrimerTextField(
+                  label: 'Every X months',
+                  controller: _interval,
+                  keyboardType: TextInputType.number,
+                  inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                  validator: (value) {
+                    final interval = int.tryParse(value ?? '');
+                    return interval == null || interval < 1 || interval > 120
+                        ? 'Enter 1 to 120 months.'
+                        : null;
+                  },
+                ),
               ],
-              onChanged: (value) => setState(() => _category = value!),
-            ),
-            const SizedBox(height: 12),
-            SwitchListTile.adaptive(
-              contentPadding: EdgeInsets.zero,
-              title: const Text('Auto renew'),
-              subtitle: const Text('Repeat after the next payment.'),
-              value: _autoRenew,
-              onChanged: (value) => setState(() => _autoRenew = value),
-            ),
-            const SizedBox(height: 20),
-            PrimerTextField(
-              label: 'Website (optional)',
-              controller: _website,
-              hint: 'https://example.com',
-              keyboardType: TextInputType.url,
-              validator: (value) => isValidWebsite(value ?? '')
-                  ? null
-                  : 'Enter a complete http or https URL.',
-            ),
-            const SizedBox(height: 20),
-            PrimerTextField(
-              label: 'Note (optional)',
-              controller: _note,
-              maxLines: 4,
-              maxLength: 2000,
-              hint: 'Plan details, account notes…',
-            ),
-            const SizedBox(height: 24),
-            PrimerButton(
-              label: _saving
-                  ? 'Saving…'
-                  : widget.subscription == null
-                  ? 'Save subscription'
-                  : 'Save changes',
-              onPressed: _saving ? null : _save,
-            ),
-            const SizedBox(height: 12),
-            PrimerButton(
-              label: 'Cancel',
-              primary: false,
-              onPressed: _saving
-                  ? null
-                  : () => context.canPop()
-                        ? context.pop()
-                        : context.go('/subscriptions'),
-            ),
-            if (widget.subscription != null) ...[
-              const SizedBox(height: 32),
-              SubscriptionActions(
-                subscription: widget.subscription!,
-                allowDelete: true,
+              const SizedBox(height: 20),
+              Text(
+                'Next payment date',
+                style: Theme.of(context).textTheme.titleSmall,
               ),
+              const SizedBox(height: 8),
+              OutlinedButton(
+                onPressed: _pickDate,
+                child: Row(
+                  children: [
+                    Expanded(child: Text(DateFormat.yMMMd().format(_date))),
+                    const Icon(Icons.calendar_today_outlined, size: 18),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 20),
+              PrimerDropdown<String>(
+                label: 'Category',
+                value: _category,
+                items: [
+                  for (final category in categories)
+                    DropdownMenuItem(value: category, child: Text(category)),
+                ],
+                onChanged: (value) => setState(() => _category = value!),
+              ),
+              const SizedBox(height: 12),
+              SwitchListTile.adaptive(
+                contentPadding: EdgeInsets.zero,
+                title: const Text('Auto renew'),
+                subtitle: const Text('Repeat after the next payment.'),
+                value: _autoRenew,
+                onChanged: (value) => setState(() => _autoRenew = value),
+              ),
+              const SizedBox(height: 20),
+              PrimerTextField(
+                label: 'Website (optional)',
+                controller: _website,
+                hint: 'https://example.com',
+                keyboardType: TextInputType.url,
+                validator: (value) => isValidWebsite(value ?? '')
+                    ? null
+                    : 'Enter a complete http or https URL.',
+              ),
+              const SizedBox(height: 20),
+              PrimerTextField(
+                label: 'Note (optional)',
+                controller: _note,
+                maxLines: 4,
+                maxLength: 2000,
+                hint: 'Plan details, account notes…',
+              ),
+              const SizedBox(height: 24),
+              PrimerButton(
+                label: _saving
+                    ? 'Saving…'
+                    : widget.subscription == null
+                    ? 'Save subscription'
+                    : 'Save changes',
+                onPressed: _saving ? null : _save,
+              ),
+              const SizedBox(height: 12),
+              PrimerButton(
+                label: 'Cancel',
+                primary: false,
+                onPressed: _saving
+                    ? null
+                    : () => context.canPop()
+                          ? context.pop()
+                          : context.go('/subscriptions'),
+              ),
+              if (widget.subscription != null) ...[
+                const SizedBox(height: 32),
+                SubscriptionActions(
+                  subscription: widget.subscription!,
+                  allowDelete: true,
+                ),
+              ],
+              const SizedBox(height: 12),
             ],
-            const SizedBox(height: 12),
-          ],
+          ),
         ),
       ),
     ),

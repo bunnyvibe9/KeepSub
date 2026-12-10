@@ -15,9 +15,9 @@ class ServiceIcon extends StatelessWidget {
     width: size,
     height: size,
     decoration: BoxDecoration(
-      color: Theme.of(context).colorScheme.surfaceContainerLow,
-      border: Border.all(color: Theme.of(context).colorScheme.outline),
-      borderRadius: BorderRadius.circular(6),
+      color: Theme.of(context).colorScheme.primaryContainer,
+      border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
+      borderRadius: BorderRadius.circular(8),
     ),
     child: Icon(
       switch (category) {
@@ -31,28 +31,47 @@ class ServiceIcon extends StatelessWidget {
         _ => Icons.apps_outlined,
       },
       size: size * .5,
-      color: Theme.of(context).colorScheme.onSurfaceVariant,
+      color: Theme.of(context).colorScheme.onPrimaryContainer,
     ),
   );
 }
 
 class CategoryBadge extends StatelessWidget {
-  const CategoryBadge({super.key, required this.label});
+  const CategoryBadge({super.key, required this.label, this.status});
   final String label;
+  final SubscriptionStatus? status;
   @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-    decoration: BoxDecoration(
-      border: Border.all(color: Theme.of(context).colorScheme.outline),
-      borderRadius: BorderRadius.circular(6),
-    ),
-    child: Text(
-      label,
-      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-        color: Theme.of(context).colorScheme.onSurfaceVariant,
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final tone = switch (status) {
+      SubscriptionStatus.active => colors.tertiary,
+      SubscriptionStatus.cancelled => colors.error,
+      _ => colors.onSurfaceVariant,
+    };
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+      decoration: BoxDecoration(
+        color: status == null
+            ? colors.surfaceContainerHighest
+            : tone.withValues(alpha: .16),
+        borderRadius: BorderRadius.circular(999),
       ),
-    ),
-  );
+      child: Text(
+        label,
+        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+          color: status == null
+              ? tone
+              : Color.alphaBlend(
+                  colors.brightness == Brightness.light
+                      ? Colors.black.withValues(alpha: .3)
+                      : Colors.white.withValues(alpha: .55),
+                  tone,
+                ),
+          fontWeight: FontWeight.w700,
+        ),
+      ),
+    );
+  }
 }
 
 class PriceText extends StatelessWidget {
@@ -112,7 +131,8 @@ class SubscriptionListTile extends StatelessWidget {
       child: Material(
         color: Colors.transparent,
         child: InkWell(
-          borderRadius: BorderRadius.circular(6),
+          borderRadius: BorderRadius.circular(10),
+          hoverColor: Theme.of(context).colorScheme.surfaceContainerHigh,
           onTap: () => context.push('/subscriptions/${sub.id}'),
           child: Padding(
             padding: const EdgeInsets.all(14),
