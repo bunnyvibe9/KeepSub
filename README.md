@@ -4,11 +4,11 @@
 
 A small subscription tracker for Android and Chrome with Catalog Admin styling (Rain and Nord themes). No account, backend, or cloud sync. Subscriptions and preferences stay in a local SQLite database.
 
-**Source version: `v0.1.0-beta.3`** · [Releases](https://github.com/bunnyvibe9/KeepSub/releases) · [Android beta APK](https://github.com/bunnyvibe9/KeepSub/releases/tag/v0.1.0-beta.3) · [Privacy policy](PRIVACY.md) · [Report an issue](https://github.com/bunnyvibe9/KeepSub/issues)
+**Source version: `v0.1.0-beta.4`** · [Releases](https://github.com/bunnyvibe9/KeepSub/releases) · [Android beta APK](https://github.com/bunnyvibe9/KeepSub/releases/tag/v0.1.0-beta.4) · [Privacy policy](PRIVACY.md) · [Report an issue](https://github.com/bunnyvibe9/KeepSub/issues)
 
 ## Download
 
-Download `KeepSub-0.1.0-beta.3-android.apk` and its `.sha256` file from the [latest beta release](https://github.com/bunnyvibe9/KeepSub/releases/tag/v0.1.0-beta.3). Open the APK on an Android 7.0+ phone and allow installation from the app you used to download it if Android asks. To verify the file on a computer, place both downloads in the same folder and run `shasum -a 256 -c KeepSub-0.1.0-beta.3-android.sha256`.
+Download `KeepSub-0.1.0-beta.4-android.apk` and its `.sha256` file from the [latest beta release](https://github.com/bunnyvibe9/KeepSub/releases/tag/v0.1.0-beta.4). Open the APK on an Android 7.0+ phone and allow installation from the app you used to download it if Android asks. To verify the file on a computer, place both downloads in the same folder and run `shasum -a 256 -c KeepSub-0.1.0-beta.4-android.sha256`.
 
 This is an early release. The signed APK was tested on an Android 15 emulator; a physical-device acceptance pass is still pending. There is no cloud sync. Settings can save and restore a local backup file; keep it somewhere private, since backups are not encrypted. Uninstalling the app or clearing its storage removes its entries.
 
