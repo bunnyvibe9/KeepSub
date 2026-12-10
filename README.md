@@ -1,22 +1,22 @@
-<p align="center"><img src="store/keepsub-app-icon-512.png" width="112" height="112" alt="KeepSub icon"></p>
+<p align="center"><img src="store/keepsub-app-icon.svg" width="96" height="96" alt="KeepSub logo"></p>
 
 # KeepSub
 
-A small Android subscription tracker with GitHub Primer styling. Works offline: no account, server, cloud sync, or remote images. Subscriptions and preferences live in a local Drift/SQLite database.
+A small subscription tracker for Android and Chrome with Catalog Admin styling (Rain and Nord themes). No account, backend, or cloud sync. Subscriptions and preferences stay in a local SQLite database.
 
-**[Download KeepSub for Android](https://github.com/bunnyvibe9/KeepSub/releases/tag/v0.1.0-beta.1)** · [Privacy policy](PRIVACY.md) · [Report an issue](https://github.com/bunnyvibe9/KeepSub/issues)
+**Source version: `v0.1.0-beta.2`** · [Releases](https://github.com/bunnyvibe9/KeepSub/releases) · [Android beta APK](https://github.com/bunnyvibe9/KeepSub/releases/tag/v0.1.0-beta.1) · [Privacy policy](PRIVACY.md) · [Report an issue](https://github.com/bunnyvibe9/KeepSub/issues)
 
 ## Download
 
 Download `KeepSub-0.1.0-android.apk` and its `.sha256` file from the [first public beta release](https://github.com/bunnyvibe9/KeepSub/releases/tag/v0.1.0-beta.1). Open the APK on an Android 7.0+ phone and allow installation from the app you used to download it if Android asks. To verify the file on a computer, place both downloads in the same folder and run `shasum -a 256 -c KeepSub-0.1.0-android.sha256`.
 
-This is an early release. The signed APK was tested on an Android 15 emulator; a physical-device acceptance pass is still pending. Your entries stay on your device, with no cloud sync or backup/export. Uninstalling the app or clearing its storage permanently removes them. Keep another record of subscriptions you cannot afford to lose.
+This is an early release. The signed APK was tested on an Android 15 emulator; a physical-device acceptance pass is still pending. The beta release has no cloud sync or backup/export. Uninstalling that version or clearing its storage permanently removes its entries. Keep another record of subscriptions you cannot afford to lose.
 
 ![KeepSub home screen on Android](docs/screenshots/keepsub-home.png)
 
 ## Run
 
-The project is pinned to **Flutter 3.44.6 stable / Dart 3.12.2** using FVM. Install the Android SDK and use JDK 17 or newer. An Android device or emulator is required; web/iOS targets are not configured.
+The project is pinned to **Flutter 3.44.6 stable / Dart 3.12.2** using FVM. For Android, install the Android SDK and JDK 17 or newer, and use a device or emulator. iOS is not configured.
 
 ```sh
 fvm use 3.44.6
@@ -38,6 +38,20 @@ fvm flutter run --dart-define=SUBTRACK_DEMO=true
 
 The Home screen labels this as a demo build. Seeding is disabled in profile/release builds even if the flag is supplied. Demo entries remain ordinary local data after creation.
 
+### Chrome
+
+On a fresh checkout or after dependency changes, prepare the browser database runtime:
+
+```sh
+fvm flutter pub get
+bash tool/prepare_web.sh
+fvm flutter run -d web-server --web-hostname localhost --web-port 8080
+```
+
+Open [http://localhost:8080](http://localhost:8080) in Chrome. Reuse the same URL and browser profile: changing the host or port opens a separate database, and clearing site data removes the local copy. Use **Settings → Backup** to download or restore a JSON backup. Renewal reminders are Android-only.
+
+For Chrome debugging, `fvm flutter run -d chrome` also works after preparing the runtime. Use the fixed URL above to keep the same database between runs.
+
 ## Build and verify
 
 ```sh
@@ -51,9 +65,11 @@ The installable APK is `build/app/outputs/flutter-apk/app-release.apk`. The Goog
 
 Release builds use the local upload key in `android/upload-keystore.jks`; its password is read from `android/upload-keystore.password`. Both files are excluded from Git. Back up both securely before publishing—the repository alone cannot reproduce a signed update without them.
 
+To build the browser version, run `bash tool/prepare_web.sh` after fetching dependencies, then `fvm flutter build web --no-web-resources-cdn`. Serve `build/web/` over HTTP on localhost or HTTPS when deployed; do not open `index.html` as a file.
+
 Tests cover monthly/yearly/custom renewals, month-end anchors, leap years, money validation, actual monthly totals, SQLite CRUD and persistence, transactional rollback, pause/cancel behavior, reminder timing and daylight saving, UI CRUD, search, calendar selection, saved themes, and small-phone/tablet layouts with large text.
 
-Verified with 28 passing tests, a clean analyzer, signed AAB/APK builds, and a cold-start smoke test of the signed APK. Android 15 emulator checks covered startup, notification permission denial/grant, the native alarm queue, cancellation of all reminders, theme persistence across process restart, and a fresh release install without sample data.
+The original beta release was verified with 28 passing tests, a clean analyzer, signed AAB/APK builds, and a cold-start smoke test of the signed APK. Android 15 emulator checks covered startup, notification permission denial/grant, the native alarm queue, cancellation of all reminders, theme persistence across process restart, and a fresh release install without sample data.
 
 ## Project structure
 
@@ -126,7 +142,7 @@ Exact resolved versions are in `pubspec.lock`. Riverpod does not use code genera
 - History records scheduled renewal dates, not verified payments. Earlier amounts and currencies are retained after edits. Deleting a subscription also deletes its history.
 - Pausing/cancelling excludes future costs and reminders. Resuming skips paused periods. Turning auto renew off leaves one final payment, then marks the tracker entry cancelled.
 - Cancelling in KeepSub does not cancel billing with the service provider.
-- All data is device-local. Android backup and device transfer are disabled; uninstalling or clearing app storage removes the data.
+- Data is stored locally. Android automatic backup and device transfer are disabled; uninstalling or clearing app storage removes the app's data. Use Settings to export or restore an unencrypted JSON backup, and keep it somewhere private. Restore replaces all existing data and turns reminders off until re-enabled.
 
 ## Android notifications
 

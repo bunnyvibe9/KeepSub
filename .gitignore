@@ -8,3 +8,8 @@
 build/
 coverage/
 .DS_Store
+
+# Generated browser-preview runtime (bash tool/prepare_web.sh)
+web/sqlite3.wasm
+web/drift_worker.dart.js*
+web/drift_worker.dart.deps

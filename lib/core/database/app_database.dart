@@ -10,7 +10,16 @@ part 'app_database.g.dart';
 @DriftDatabase(tables: [Subscriptions, SubscriptionPayments, Preferences])
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor])
-    : super(executor ?? driftDatabase(name: 'subtrack'));
+    : super(
+        executor ??
+            driftDatabase(
+              name: 'subtrack',
+              web: DriftWebOptions(
+                sqlite3Wasm: Uri.parse('sqlite3.wasm'),
+                driftWorker: Uri.parse('drift_worker.dart.js'),
+              ),
+            ),
+      );
 
   @override
   int get schemaVersion => 1;

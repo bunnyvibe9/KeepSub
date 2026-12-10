@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:subtrack/app/app.dart';
 import 'package:subtrack/core/database/app_database.dart';
 import 'package:subtrack/core/database/database_provider.dart';
+import 'package:subtrack/features/settings/providers/settings_provider.dart';
 import 'package:subtrack/features/subscriptions/data/subscription_repository.dart';
 import 'package:subtrack/features/subscriptions/domain/subscription_values.dart';
 
@@ -189,7 +190,7 @@ void main() {
     await openApp(tester);
     await press(tester, find.byTooltip('Settings'));
     await press(tester, find.text('System'));
-    await press(tester, find.text('Dark').last);
+    await press(tester, find.text('Rain Dark').last);
     expect(
       tester.widget<MaterialApp>(find.byType(MaterialApp)).themeMode,
       ThemeMode.dark,
@@ -197,7 +198,7 @@ void main() {
     final settings = await tester.runAsync(
       () => database.select(database.preferences).getSingle(),
     );
-    expect(settings!.theme, 'dark');
+    expect(settings!.theme, 'rain-dark');
     await closeApp(tester);
     await openApp(tester);
     expect(
@@ -206,6 +207,37 @@ void main() {
     );
     expect(tester.takeException(), isNull);
     await closeApp(tester);
+  });
+
+  testWidgets('all Catalog themes persist and legacy themes still load', (
+    tester,
+  ) async {
+    for (final entry in {
+      'rain-light': (ThemeMode.light, const Color(0xFFEAF4F8)),
+      'rain-dark': (ThemeMode.dark, const Color(0xFF0B1218)),
+      'nord-light': (ThemeMode.light, const Color(0xFFECEFF4)),
+      'nord-dark': (ThemeMode.dark, const Color(0xFF2E3440)),
+      'light': (ThemeMode.light, const Color(0xFFEAF4F8)),
+      'dark': (ThemeMode.dark, const Color(0xFF0B1218)),
+    }.entries) {
+      await tester.runAsync(
+        () => SettingsRepository(database).update(theme: entry.key),
+      );
+      await openApp(tester);
+      final app = tester.widget<MaterialApp>(find.byType(MaterialApp));
+      expect(app.themeMode, entry.value.$1);
+      final theme = entry.value.$1 == ThemeMode.dark
+          ? app.darkTheme!
+          : app.theme!;
+      expect(theme.scaffoldBackgroundColor, entry.value.$2);
+      await press(tester, find.byTooltip('Settings'));
+      expect(tester.takeException(), isNull);
+      await closeApp(tester);
+    }
+    await expectLater(
+      SettingsRepository(database).update(theme: 'unknown'),
+      throwsArgumentError,
+    );
   });
 
   testWidgets('privacy policy is available from settings', (tester) async {

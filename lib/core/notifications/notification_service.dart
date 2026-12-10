@@ -1,4 +1,4 @@
-import 'dart:io';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
@@ -72,8 +72,11 @@ class NotificationService {
   Future<void> _queue = Future.value();
   void Function(int id)? onTap;
 
+  static bool get supported =>
+      !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
+
   Future<void> initialize() async {
-    if (!Platform.isAndroid) return;
+    if (!supported) return;
     try {
       await (_initialization ??= _initialize());
     } catch (_) {
@@ -103,7 +106,7 @@ class NotificationService {
   }
 
   Future<bool> requestPermission() async {
-    if (!Platform.isAndroid) return false;
+    if (!supported) return false;
     await initialize();
     return await _plugin
             .resolvePlatformSpecificImplementation<
@@ -114,6 +117,7 @@ class NotificationService {
   }
 
   Future<void> openSettings() async {
+    if (!supported) return;
     await _plugin
         .resolvePlatformSpecificImplementation<
           AndroidFlutterLocalNotificationsPlugin
@@ -135,7 +139,7 @@ class NotificationService {
     List<Subscription> subscriptions,
     AppSettings settings,
   ) async {
-    if (!Platform.isAndroid) return null;
+    if (!supported) return null;
     try {
       await initialize();
       await _plugin.cancelAll();

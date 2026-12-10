@@ -3,26 +3,37 @@ import 'app_colors.dart';
 import 'app_typography.dart';
 
 abstract final class AppTheme {
-  static ThemeData build(Brightness brightness) {
-    final colors = AppColors.scheme(brightness);
+  static ThemeData build(Brightness brightness, {bool nord = false}) {
+    final colors = AppColors.scheme(brightness, nord: nord);
     final shape = RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(6),
+      borderRadius: BorderRadius.circular(8),
     );
     final border = OutlineInputBorder(
-      borderRadius: BorderRadius.circular(6),
+      borderRadius: BorderRadius.circular(8),
       borderSide: BorderSide(color: colors.outline),
     );
     return ThemeData(
       useMaterial3: true,
       brightness: brightness,
       colorScheme: colors,
-      scaffoldBackgroundColor: colors.surface,
+      scaffoldBackgroundColor: colors.surfaceContainer,
+      navigationRailTheme: NavigationRailThemeData(
+        backgroundColor: AppColors.sidebar(brightness, nord: nord),
+        indicatorColor: colors.primaryContainer,
+        selectedIconTheme: IconThemeData(color: colors.primary),
+        unselectedIconTheme: IconThemeData(color: colors.onSurfaceVariant),
+        selectedLabelTextStyle: TextStyle(
+          color: colors.onSurface,
+          fontWeight: FontWeight.w700,
+        ),
+        unselectedLabelTextStyle: TextStyle(color: colors.onSurfaceVariant),
+      ),
       textTheme: AppTypography.textTheme.apply(
         bodyColor: colors.onSurface,
         displayColor: colors.onSurface,
       ),
       appBarTheme: AppBarTheme(
-        backgroundColor: colors.surface,
+        backgroundColor: colors.surfaceContainer,
         foregroundColor: colors.onSurface,
         elevation: 0,
         scrolledUnderElevation: 0,
@@ -33,13 +44,13 @@ abstract final class AppTheme {
         shape: Border(bottom: BorderSide(color: colors.outline)),
       ),
       dividerTheme: DividerThemeData(
-        color: colors.outline,
+        color: colors.outlineVariant,
         thickness: 1,
         space: 1,
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: colors.surface,
+        fillColor: colors.surfaceContainerLowest,
         border: border,
         enabledBorder: border,
         focusedBorder: border.copyWith(
@@ -63,7 +74,7 @@ abstract final class AppTheme {
             if (states.contains(WidgetState.disabled)) return colors.outline;
             if (states.contains(WidgetState.pressed) ||
                 states.contains(WidgetState.hovered)) {
-              return AppColors.pressed(brightness);
+              return AppColors.pressed(brightness, nord: nord);
             }
             return colors.primary;
           }),
@@ -74,12 +85,15 @@ abstract final class AppTheme {
           minimumSize: const Size(48, 48),
           shape: shape,
           foregroundColor: colors.onSurface,
+          backgroundColor: colors.surfaceContainerLow,
           side: BorderSide(color: colors.outline),
         ),
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
-          foregroundColor: colors.secondary,
+          foregroundColor: brightness == Brightness.dark
+              ? colors.primary
+              : colors.onSurface,
           minimumSize: const Size(48, 48),
           shape: shape,
         ),
@@ -91,8 +105,8 @@ abstract final class AppTheme {
         shape: shape,
       ),
       bottomNavigationBarTheme: BottomNavigationBarThemeData(
-        backgroundColor: colors.surface,
-        selectedItemColor: colors.secondary,
+        backgroundColor: AppColors.sidebar(brightness, nord: nord),
+        selectedItemColor: colors.onSurface,
         unselectedItemColor: colors.onSurfaceVariant,
         elevation: 0,
         type: BottomNavigationBarType.fixed,
@@ -103,7 +117,7 @@ abstract final class AppTheme {
         unselectedLabelStyle: const TextStyle(fontSize: 12),
       ),
       tabBarTheme: TabBarThemeData(
-        labelColor: colors.secondary,
+        labelColor: colors.onSurface,
         unselectedLabelColor: colors.onSurfaceVariant,
         indicatorColor: colors.secondary,
         dividerColor: colors.outline,
@@ -111,7 +125,7 @@ abstract final class AppTheme {
       switchTheme: SwitchThemeData(
         thumbColor: WidgetStateProperty.resolveWith(
           (states) => states.contains(WidgetState.selected)
-              ? colors.surface
+              ? colors.onPrimary
               : colors.onSurfaceVariant,
         ),
         trackColor: WidgetStateProperty.resolveWith(
@@ -135,12 +149,17 @@ abstract final class AppTheme {
         ),
       ),
       dialogTheme: DialogThemeData(
-        backgroundColor: colors.surfaceContainerHigh,
-        shape: shape,
+        backgroundColor: colors.surface,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(10),
+          side: BorderSide(color: colors.outline),
+        ),
         elevation: 0,
       ),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
+        backgroundColor: colors.inverseSurface,
+        contentTextStyle: TextStyle(color: colors.onInverseSurface),
         shape: shape,
       ),
     );

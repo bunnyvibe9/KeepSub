@@ -83,15 +83,17 @@ class _KeepSubAppState extends ConsumerState<KeepSubApp>
     ref.listen(settingsProvider, (_, value) {
       if (value.hasValue) _syncReminders();
     });
+    final selectedTheme = ref.watch(settingsProvider).asData?.value.theme;
+    final nord = selectedTheme?.startsWith('nord-') ?? false;
     return MaterialApp.router(
       title: 'KeepSub',
       debugShowCheckedModeBanner: false,
       scaffoldMessengerKey: _messenger,
-      theme: AppTheme.build(Brightness.light),
-      darkTheme: AppTheme.build(Brightness.dark),
-      themeMode: switch (ref.watch(settingsProvider).asData?.value.theme) {
-        'light' => ThemeMode.light,
-        'dark' => ThemeMode.dark,
+      theme: AppTheme.build(Brightness.light, nord: nord),
+      darkTheme: AppTheme.build(Brightness.dark, nord: nord),
+      themeMode: switch (selectedTheme) {
+        'light' || 'rain-light' || 'nord-light' => ThemeMode.light,
+        'dark' || 'rain-dark' || 'nord-dark' => ThemeMode.dark,
         _ => ThemeMode.system,
       },
       routerConfig: ref.watch(routerProvider),

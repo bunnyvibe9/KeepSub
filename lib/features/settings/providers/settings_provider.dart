@@ -23,7 +23,16 @@ class SettingsRepository {
     int? reminderDays,
     String? currency,
   }) async {
-    if (theme != null && !['system', 'light', 'dark'].contains(theme)) {
+    if (theme != null &&
+        ![
+          'system',
+          'light',
+          'dark',
+          'rain-light',
+          'rain-dark',
+          'nord-light',
+          'nord-dark',
+        ].contains(theme)) {
       throw ArgumentError('Invalid theme.');
     }
     if (reminderDays != null && ![1, 3, 7].contains(reminderDays)) {
